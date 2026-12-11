@@ -1,0 +1,26 @@
+version: 2
+
+updates:
+  # Dependencies (Dependabot reads pnpm-lock.yaml through the npm ecosystem).
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # One pull request for all minor and patch updates of the week.
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Types follow the Node.js version in .nvmrc, not the latest major.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  # Versions of the actions used in .github/workflows.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

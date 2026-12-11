@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "VITE_STORYBOOK_URL=/storybook/ pnpm build && pnpm build-storybook --output-dir dist/storybook",
+  "outputDirectory": "dist"
+}

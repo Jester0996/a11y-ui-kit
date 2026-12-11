@@ -1,0 +1,105 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# a11y-ui-kit
+
+A set of accessible React components built on Radix UI. The goal of the project is WCAG 2.2 AA conformance.
+
+## Principles
+
+- Everything that can be done with a mouse can be done with the keyboard.
+- The focus indicator is always visible and is not lost when a state changes.
+- Roles, names and states come from native semantics, and ARIA is added only where it is missing.
+- Animations are turned off under `prefers-reduced-motion: reduce`.
+
+## Components
+
+- [Button](?path=/docs/components-button--docs): variants, sizes, a loading state and `aria-disabled`. The button stays in the focus order but ignores presses.
+- [Dialog](?path=/docs/components-dialog--docs): a modal window that requires an accessible name (`title`, `aria-label` or `aria-labelledby`). Focus is trapped inside and returns to the opening button on close.
+- [Tabs](?path=/docs/components-tabs--docs): tabs following the WAI-ARIA pattern. Only the active tab is in the tab order, and the tab list must have an accessible name. A long list scrolls inside itself instead of overflowing the page.
+- [Tooltip](?path=/docs/components-tooltip--docs): a hint on focus and hover. It closes on `Esc`, does not disappear under the pointer, and while open describes the trigger through `aria-describedby` (a closed tooltip is not attached to the trigger).
+- [TextField](?path=/docs/components-textfield--docs): an input with a required label, a hint and an announced error.
+
+## Keyboard
+
+<table>
+  <caption>Main keys in the components of the kit</caption>
+  <thead>
+    <tr>
+      <th scope="col">Component</th>
+      <th scope="col">Keys</th>
+      <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Button</th>
+      <td>
+        <kbd>Enter</kbd>, <kbd>Space</kbd>
+      </td>
+      <td>
+        Press. While loading and with <code>aria-disabled</code> the action is
+        not performed.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Dialog</th>
+      <td>
+        <kbd>Tab</kbd>, <kbd>Shift + Tab</kbd>
+      </td>
+      <td>Move focus in a loop inside the dialog.</td>
+    </tr>
+    <tr>
+      <th scope="row">Dialog</th>
+      <td>
+        <kbd>Esc</kbd>
+      </td>
+      <td>Close the dialog and return focus to the button that opened it.</td>
+    </tr>
+    <tr>
+      <th scope="row">Tabs</th>
+      <td>
+        <kbd>Left arrow</kbd>, <kbd>Right arrow</kbd>
+      </td>
+      <td>Move to the neighboring tab and open its panel.</td>
+    </tr>
+    <tr>
+      <th scope="row">Tabs</th>
+      <td>
+        <kbd>Home</kbd>, <kbd>End</kbd>
+      </td>
+      <td>Move to the first or the last tab.</td>
+    </tr>
+    <tr>
+      <th scope="row">Tabs</th>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Move from the tab list into the open panel.</td>
+    </tr>
+    <tr>
+      <th scope="row">Tooltip</th>
+      <td>
+        <kbd>Esc</kbd>
+      </td>
+      <td>
+        Close the tooltip; focus stays on the element. Inside a dialog the first
+        press closes only the tooltip.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## How the behavior is checked
+
+- Every story passes an axe check through the accessibility addon. Violations fail the test (`a11y.test: "error"`). The target size rule (WCAG 2.2, SC 2.5.8) is switched on explicitly because axe-core leaves it off by default.
+- `play` functions repeat what a user does: `Tab`, arrows, `Home`, `End`, `Enter`, `Esc`, hover and typing.
+- Unit tests on Testing Library check roles, accessible names and `aria-describedby` links.
+- A browser test emulates forced colors mode and checks that an invalid field stays distinguishable.
+
+## Good to know
+
+- A tooltip does not open on a touch screen, so nothing needed to complete a task goes into it. If a button is unavailable, it is better to also show the reason as text next to it.
+- Make an unavailable button whose state needs explaining with `aria-disabled`, not `disabled`: only then does it receive focus and the tooltip opens from the keyboard.
+- Automated checks do not replace manual ones. A screen reader check (NVDA) is planned; its results are not recorded in the project yet.

@@ -1,0 +1,47 @@
+.content {
+  /* Above the dialog (--z-dialog + 1), so tooltips also work inside a dialog. */
+  z-index: var(--z-popover, 1100);
+
+  box-sizing: border-box;
+  max-width: 280px;
+  padding: 6px 10px;
+
+  border-radius: var(--radius-sm, 6px);
+
+  background: var(--color-surface-inverse, #18181b);
+  color: var(--color-text-inverse, #fafafa);
+
+  font-size: 13px;
+  line-height: 1.4;
+
+  box-shadow: var(
+    --shadow-popover,
+    0 10px 15px -3px rgb(0 0 0 / 15%),
+    0 4px 6px -4px rgb(0 0 0 / 15%)
+  );
+}
+
+@keyframes tooltipIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Animate only if the user has not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .content[data-state="delayed-open"],
+  .content[data-state="instant-open"] {
+    animation: tooltipIn 120ms ease-out;
+  }
+}
+
+/* Forced colors mode: the background has no color, so a border is needed. */
+@media (forced-colors: active) {
+  .content {
+    border: 1px solid CanvasText;
+  }
+}

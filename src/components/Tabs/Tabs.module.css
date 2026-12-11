@@ -1,0 +1,150 @@
+.root {
+  display: flex;
+  flex-direction: column;
+}
+
+.root[data-orientation="vertical"] {
+  flex-direction: row;
+  gap: 24px;
+}
+
+/* Tab list */
+
+/*
+ * The separator line is an inset shadow, not a border, so the 3px
+ * indicator of a tab can overlap it without being clipped by the
+ * scroll container.
+ */
+.list {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+
+  box-shadow: inset 0 -1px 0 var(--color-border-subtle, #e4e4e7);
+}
+
+.list[data-orientation="vertical"] {
+  flex-direction: column;
+  flex: 0 0 auto;
+  min-width: 160px;
+
+  box-shadow: inset -1px 0 0 var(--color-border-subtle, #e4e4e7);
+}
+
+/* Tab */
+
+.trigger {
+  box-sizing: border-box;
+
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  padding: 8px 16px;
+
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: var(--radius-sm, 6px) var(--radius-sm, 6px) 0 0;
+
+  background: transparent;
+  color: var(--color-text-muted, #52525b);
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.list[data-orientation="vertical"] .trigger {
+  justify-content: flex-start;
+
+  border-right: 3px solid transparent;
+  border-bottom: none;
+  border-radius: var(--radius-sm, 6px) 0 0 var(--radius-sm, 6px);
+}
+
+.trigger:hover:not([data-disabled]) {
+  background-color: var(--color-surface-subtle, #f4f4f5);
+  color: var(--color-text, #18181b);
+}
+
+/* The active tab differs by a line, not by color alone. */
+.trigger[data-state="active"] {
+  border-bottom-color: currentcolor;
+  color: var(--color-accent, #4f46e5);
+}
+
+.list[data-orientation="vertical"] .trigger[data-state="active"] {
+  border-right-color: currentcolor;
+  border-bottom-color: transparent;
+}
+
+.trigger:focus-visible {
+  outline: var(--focus-ring-width, 3px) solid var(--focus-ring-color, #4f46e5);
+  outline-offset: calc(var(--focus-ring-width, 3px) * -1);
+}
+
+.trigger[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Panel */
+
+.content {
+  padding: 20px 4px;
+}
+
+.content:focus-visible {
+  outline: var(--focus-ring-width, 3px) solid var(--focus-ring-color, #4f46e5);
+  outline-offset: 2px;
+}
+
+/* Forced colors mode: shadows are not drawn, so the separator becomes a
+   border, and the borders get system colors. */
+
+@media (forced-colors: active) {
+  .list {
+    border-bottom: 1px solid CanvasText;
+  }
+
+  .list[data-orientation="vertical"] {
+    border-right: 1px solid CanvasText;
+    border-bottom: none;
+  }
+
+  .trigger {
+    border-bottom-color: Canvas;
+  }
+
+  .list[data-orientation="vertical"] .trigger {
+    border-right-color: Canvas;
+  }
+
+  .trigger[data-state="active"] {
+    border-bottom-color: Highlight;
+  }
+
+  .list[data-orientation="vertical"] .trigger[data-state="active"] {
+    border-right-color: Highlight;
+    border-bottom-color: Canvas;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger {
+    transition: none;
+  }
+}

@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type check
+        run: pnpm typecheck
+
+      - name: Check formatting
+        run: pnpm format:check
+
+      - name: Install Chromium for Storybook tests
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Test
+        run: pnpm test
+
+      - name: Check coverage thresholds
+        run: pnpm test:coverage
+
+      - name: Build app
+        run: pnpm build
+
+      - name: Build library
+        run: pnpm build:lib
+
+      - name: Check package contents
+        run: npm pack --dry-run --ignore-scripts
+
+      - name: Build Storybook
+        run: pnpm build-storybook
+
+      # Production dependencies only: advisories in the Storybook toolchain
+      # do not reach the people who install the package.
+      - name: Audit production dependencies
+        run: pnpm audit --prod
